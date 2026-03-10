@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Délcio António — Landing Pages que Convertem (€/$/Kz)</title>
+  <!-- Fontes: Fraunces + IBM Plex Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (ícones) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dim: rgba(201,168,76,0.15);
+      --blue: #00B4FF;
+      --blue-dim: rgba(0,180,255,0.1);
+      --black: #080808;
+      --dark: #111318;
+      --dark2: #1a1d24;
+      --white: #F7F8FA;
+      --grey: #8a8f9a;
+      --font-heading: 'Fraunces', serif;
+      --font-body: 'IBM Plex Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s ease-out, width 0.2s, height 0.2s;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-family: var(--font-body);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--grey);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+      font-family: var(--font-body);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 10px 24px;
+      cursor: none;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 60px;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 600px at 70% 50%, rgba(0,180,255,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 10% 80%, rgba(201,168,76,0.05) 0%, transparent 70%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-tag-line {
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-tag-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-family: var(--font-body);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(72px, 8vw, 110px);
+      line-height: 0.92;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-title .gold { color: var(--gold); }
+    .hero-title .outline {
+      -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--grey);
+      line-height: 1.8;
+      max-width: 400px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+      font-family: var(--font-body);
+    }
+
+    .hero-sub em {
+      color: var(--white);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 16px 36px;
+      border: none;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(201,168,76,0.3);
+    }
+
+    .btn-ghost {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--grey);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+      font-family: var(--font-body);
+    }
+
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost::after { content: '↓'; font-size: 16px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 42px;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      display: block;
+      font-family: var(--font-body);
+    }
+
+    /* Hero right — foto (menos visível) */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100vh;
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards 0.5s;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 400px;
+    }
+
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 400px;
+      background: radial-gradient(ellipse, rgba(0,180,255,0.12) 0%, transparent 70%);
+      z-index: 0;
+    }
+
+    .hero-photo {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      height: 580px;
+      overflow: hidden;
+      filter: brightness(0.7) contrast(1.2);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-photo::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%);
+      pointer-events: none;
+    }
+
+    .photo-line {
+      position: absolute;
+      right: -20px;
+      top: 10%;
+      bottom: 10%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+
+    .hero-orb {
+      position: absolute;
+      bottom: 80px;
+      left: -60px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(0,180,255,0.3), rgba(0,80,160,0.1));
+      border: 1px solid rgba(0,180,255,0.3);
+      z-index: 0;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-corner-badge {
+      position: absolute;
+      top: 120px;
+      right: -10px;
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 12px 18px;
+      z-index: 3;
+    }
+
+    .badge-text {
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block;
+      font-family: var(--font-body);
+    }
+
+    .badge-num {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      color: var(--white);
+      display: block;
+      line-height: 1;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 120px 60px;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-tag-line { width: 24px; height: 1px; background: var(--gold); }
+    .section-tag-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-family: var(--font-body);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(48px, 5vw, 72px);
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .section-title .gold { color: var(--gold); }
+
+    .section-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--grey);
+      line-height: 1.8;
+      max-width: 480px;
+      font-family: var(--font-body);
+    }
+
+    /* ── SERVIÇOS ── */
+    #servicos {
+      background: var(--dark);
+    }
+
+    .servicos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .servico-card {
+      background: var(--dark2);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .servico-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .servico-card:hover::before { transform: scaleX(1); }
+    .servico-card:hover { transform: translateY(-4px); }
+
+    .servico-num {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+      display: block;
+    }
+
+    .servico-icon {
+      font-size: 32px;
+      margin-bottom: 24px;
+      display: block;
+      color: var(--gold);
+    }
+
+    .servico-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .servico-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--grey);
+      line-height: 1.8;
+      font-family: var(--font-body);
+    }
+
+    .servico-price {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-family: var(--font-heading);
+      font-size: 32px;
+      color: var(--gold);
+    }
+
+    .servico-price span {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--grey);
+      font-weight: 300;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    /* ── PROJETOS (COM IMAGENS REAIS) ── */
+    #projetos { background: var(--black); }
+
+    .projetos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+    }
+
+    .projetos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .projeto-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.05);
+      cursor: none;
+      transition: border-color 0.3s;
+    }
+
+    .projeto-card:hover { border-color: rgba(201,168,76,0.3); }
+
+    .projeto-card.featured {
+      grid-column: span 2;
+    }
+
+    /* Espaço para imagem real */
+    .projeto-img {
+      width: 100%;
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      background-color: #1a1d24; /* fallback */
+    }
+
+    .projeto-card.featured .projeto-img { height: 400px; }
+
+    .projeto-info {
+      padding: 28px 32px;
+    }
+
+    .projeto-tag {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+      display: block;
+      font-family: var(--font-body);
+    }
+
+    .projeto-name {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .projeto-desc {
+      font-size: 13px;
+      color: var(--grey);
+      font-weight: 300;
+      line-height: 1.7;
+      font-family: var(--font-body);
+    }
+
+    .projeto-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: gap 0.2s;
+      font-family: var(--font-body);
+    }
+
+    .projeto-link:hover { gap: 14px; }
+
+    /* ── PROCESSO ── */
+    #processo { background: var(--dark); }
+
+    .processo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 80px;
+    }
+
+    .passo {
+      padding: 40px;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+
+    .passo:first-child { border-left: none; }
+
+    .passo-num {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .passo-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .passo-desc {
+      font-size: 13px;
+      color: var(--grey);
+      font-weight: 300;
+      line-height: 1.8;
+      font-family: var(--font-body);
+    }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: var(--black);
+      text-align: center;
+      padding: 160px 60px;
+    }
+
+    .contacto-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contacto-title {
+      font-family: var(--font-heading);
+      font-size: clamp(56px, 6vw, 88px);
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .contacto-title .gold { color: var(--gold); }
+
+    .contacto-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--grey);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-family: var(--font-body);
+    }
+
+    .contacto-euro {
+      font-size: 14px;
+      color: var(--gold);
+      margin-bottom: 40px;
+      font-family: var(--font-body);
+      background: rgba(201,168,76,0.1);
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 40px;
+      letter-spacing: 1px;
+    }
+
+    .contacto-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 16px 40px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(37,211,102,0.3);
+    }
+
+    .contacto-email {
+      font-size: 14px;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.3s;
+      letter-spacing: 1px;
+      font-family: var(--font-body);
+    }
+
+    .contacto-email:hover { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 40px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--grey);
+      letter-spacing: 1px;
+      font-family: var(--font-body);
+    }
+
+    .footer-copy span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--grey);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+      font-family: var(--font-body);
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        min-height: auto;
+        gap: 60px;
+      }
+
+      .hero-right {
+        height: 400px;
+        justify-content: center;
+      }
+
+      .hero-photo-wrap { width: 280px; }
+      .hero-photo { height: 380px; }
+
+      .hero-title { font-size: 64px; }
+
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+
+      section { padding: 80px 24px; }
+
+      .servicos-header,
+      .projetos-header { flex-direction: column; gap: 32px; align-items: flex-start; }
+
+      .servicos-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      .projetos-grid { grid-template-columns: 1fr; }
+      .projeto-card.featured { grid-column: span 1; }
+      .projeto-card.featured .projeto-img { height: 300px; }
+
+      .processo-grid { grid-template-columns: 1fr 1fr; }
+
+      .passo { padding: 28px 24px; }
+
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+
+      .contacto-actions { flex-direction: column; align-items: center; }
+
+      .section-title { font-size: 48px; }
+      .contacto-title { font-size: 48px; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-title { font-size: 52px; }
+      .processo-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .stat-number { font-size: 32px; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Délcio António">
+    <span class="nav-name">Délcio António</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#processo">Processo</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+    Falar Comigo
+  </button>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="hero-tag-line"></div>
+      <span class="hero-tag-text">Landing Pages Premium</span>
+    </div>
+
+    <h1 class="hero-title">
+      PÁGINAS<br>
+      QUE <span class="gold">VENDEM</span><br>
+      <span class="outline">DE VERDADE.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Construo landing pages <em>rápidas, elegantes e convertíveis</em> para negócios que querem crescer — entregues em 72h.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projetos" class="btn-primary">Ver Projetos</a>
+      <a href="#contacto" class="btn-ghost">Pedir Orçamento</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <span class="stat-number">72H</span>
+        <span class="stat-label">Entrega</span>
+      </div>
+      <div>
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Mobile First</span>
+      </div>
+      <div>
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Revisões</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">
+        <img src="perfil.png" alt="Délcio António">
+      </div>
+      <div class="photo-line"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-corner-badge">
+        <span class="badge-text">Projetos</span>
+        <span class="badge-num">10+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<section id="servicos">
+  <div class="servicos-header reveal">
+    <div>
+      <div class="section-tag">
+        <div class="section-tag-line"></div>
+        <span class="section-tag-text">O que faço</span>
+      </div>
+      <h2 class="section-title">SERVIÇOS<br><span class="gold">DA STUDIO</span></h2>
+    </div>
+    <p class="section-sub">Cada projeto é construído do zero, com código limpo, design elegante e foco total em conversão.</p>
+  </div>
+
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <span class="servico-num">01</span>
+      <span class="servico-icon"><i class="fas fa-bolt"></i></span>
+      <div class="servico-title">Landing Page Express</div>
+      <p class="servico-desc">O teu cliente chega, entende a oferta em segundos e converte. Uma página construída para transformar visitas em vendas — entregue em 72 horas.</p>
+      <div class="servico-price">Sob consulta <span>/ projeto</span></div>
+    </div>
+
+    <div class="servico-card reveal">
+      <span class="servico-num">02</span>
+      <span class="servico-icon"><i class="fas fa-bullseye"></i></span>
+      <div class="servico-title">Site Vitrine Premium</div>
+      <p class="servico-desc">Quando alguém pesquisa o teu negócio, o que encontra faz fechar ou fugir. Um site elegante e profissional que transmite confiança antes de dizer uma palavra.</p>
+      <div class="servico-price">Sob consulta <span>/ projeto</span></div>
+    </div>
+
+    <div class="servico-card reveal">
+      <span class="servico-num">03</span>
+      <span class="servico-icon"><i class="fas fa-sync-alt"></i></span>
+      <div class="servico-title">Redesign & Optimização</div>
+      <p class="servico-desc">O teu site já existe mas não está a trazer resultados? Identifico o que está a travar as vendas e transformo tudo — sem perder o que já funciona.</p>
+      <div class="servico-price">Sob consulta <span>/ projeto</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<section id="projetos">
+  <div class="projetos-header reveal">
+    <div>
+      <div class="section-tag">
+        <div class="section-tag-line"></div>
+        <span class="section-tag-text">Portfólio</span>
+      </div>
+      <h2 class="section-title">PROJETOS<br><span class="gold">RECENTES</span></h2>
+    </div>
+    <a href="#contacto" class="btn-primary">Quero o Meu</a>
+  </div>
+
+  <div class="projetos-grid">
+    <!-- Projeto 1: Sabores da Banda (Restaurante) -->
+    <div class="projeto-card featured reveal">
+      <div class="projeto-img" style="background-image: url('https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80');">
+        <!-- imagem real de comida, substituir se desejar -->
+      </div>
+      <div class="projeto-info">
+        <span class="projeto-tag">Restaurante · Food</span>
+        <div class="projeto-name">Sabores da Banda</div>
+        <p class="projeto-desc">Landing page para restaurante com menu apetitoso, reservas online e ambiente acolhedor. Design que transmite o sabor da comida.</p>
+        <a href="https://sabores-da-banda.vercel.app/" class="projeto-link" target="_blank">Ver Projeto →</a>
+      </div>
+    </div>
+
+    <!-- Projeto 2: MedPrime Clinic (Saúde) -->
+    <div class="projeto-card reveal">
+      <div class="projeto-img" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80');">
+        <!-- imagem real de clínica, substituir se desejar -->
+      </div>
+      <div class="projeto-info">
+        <span class="projeto-tag">Saúde · Clínica</span>
+        <div class="projeto-name">MedPrime Clinic</div>
+        <p class="projeto-desc">Página de agendamento para clínica premium com design clean, autoridade visual e formulário de contacto integrado.</p>
+        <a href="https://medprimeclinic.vercel.app/" class="projeto-link" target="_blank">Ver Projeto →</a>
+      </div>
+    </div>
+
+    <!-- Projeto 3: ML LA DÁDIVA (Consultoria) -->
+    <div class="projeto-card reveal">
+      <div class="projeto-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80');">
+        <!-- imagem real de negócios, substituir se desejar -->
+      </div>
+      <div class="projeto-info">
+        <span class="projeto-tag">Consultoria · Negócios</span>
+        <div class="projeto-name">ML LA DÁDIVA Business World</div>
+        <p class="projeto-desc">Landing page institucional para empresa de consultoria, formação e mobilidade. Tom de voz elegante e conversível.</p>
+        <a href="https://mlladadiva-b-w.vercel.app/" class="projeto-link" target="_blank">Ver Projeto →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<section id="processo">
+  <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 0;">
+    <div class="section-tag" style="justify-content:center;">
+      <div class="section-tag-line"></div>
+      <span class="section-tag-text">Como Trabalho</span>
+    </div>
+    <h2 class="section-title">PROCESSO<br><span class="gold">SIMPLES.</span></h2>
+    <p class="section-sub" style="margin:0 auto;">Do briefing ao site no ar em tempo record — sem complicações, sem surpresas.</p>
+  </div>
+
+  <div class="processo-grid">
+    <div class="passo reveal">
+      <div class="passo-num">01</div>
+      <div class="passo-title">Briefing</div>
+      <p class="passo-desc">Conversa rápida para entender o teu negócio, público e objetivo. 30 minutos no máximo.</p>
+    </div>
+    <div class="passo reveal">
+      <div class="passo-num">02</div>
+      <div class="passo-title">Design & Código</div>
+      <p class="passo-desc">Construo a página com HTML, CSS e JS — código limpo, rápido e sem dependências desnecessárias.</p>
+    </div>
+    <div class="passo reveal">
+      <div class="passo-num">03</div>
+      <div class="passo-title">Revisão</div>
+      <p class="passo-desc">Mostro o resultado e ajusto o que precisar. Revisões ilimitadas até ficares 100% satisfeito.</p>
+    </div>
+    <div class="passo reveal">
+      <div class="passo-num">04</div>
+      <div class="passo-title">Deploy</div>
+      <p class="passo-desc">Coloco no ar no teu domínio via Vercel. Rápido, seguro e com HTTPS incluído — pronto para converter.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<section id="contacto">
+  <div class="contacto-inner reveal">
+    <div class="section-tag" style="justify-content:center;margin-bottom:24px;">
+      <div class="section-tag-line"></div>
+      <span class="section-tag-text">Vamos trabalhar juntos</span>
+    </div>
+    <h2 class="contacto-title">
+      PRONTO PARA<br>
+      <span class="gold">CONVERTER MAIS?</span>
+    </h2>
+    <p class="contacto-sub">
+      Descreve o teu projeto e recebe uma proposta em menos de 24 horas. Sem compromisso.
+    </p>
+   
+    <div class="contacto-actions">
+      <a href="https://wa.me/244954268780" class="btn-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+      </a>
+      <a href="mailto:delcioantoniodev@gmail.com" class="contacto-email">delcioantoniodev@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">
+    © 2026 <span>Délcio António</span> — Todos os direitos reservados
+  </div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/delcioantonio16/?__pwa=1"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="#"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://wa.me/244954268780"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '6px';
+      cursor.style.height = '6px';
+      ring.style.width = '50px';
+      ring.style.height = '50px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
